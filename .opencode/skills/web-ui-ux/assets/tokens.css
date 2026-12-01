@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-control: 0.5rem;
+  --surface-page: #ffffff;
+  --surface-raised: #f8fafc;
+  --text-primary: #172033;
+  --text-muted: #526076;
+  --accent: #175cd3;
+  --accent-contrast: #ffffff;
+  --focus: #b45309;
+  --border: #cbd5e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-page: #111827;
+    --surface-raised: #1f2937;
+    --text-primary: #f3f4f6;
+    --text-muted: #c3cad6;
+    --accent: #84adff;
+    --accent-contrast: #111827;
+    --focus: #fbbf24;
+    --border: #4b5563;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.1875rem;
+}
+
+button,
+input,
+select,
+textarea {
+  min-block-size: 2.75rem;
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

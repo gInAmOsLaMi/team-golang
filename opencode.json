@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "{env:TEAM_GOLANG_ROOT}/repo/opencode-egm"
+    }
+  ],
+  "skills": [
+    "{env:TEAM_GOLANG_ROOT}/.opencode/skills",
+    "{env:TEAM_GOLANG_ROOT}/repo/cc-skills-golang/skills"
+  ],
+  "mcp": {
+    "servers": {
+      "go-dev": {
+        "type": "local",
+        "command": [
+          "python3",
+          "{env:TEAM_GOLANG_ROOT}/tools/go_dev_mcp.py"
+        ]
+      }
+    }
+  },
+  "experimental": {
+    "subagent_depth": 2
+  }
+}

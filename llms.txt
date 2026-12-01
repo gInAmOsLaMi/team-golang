@@ -1,0 +1,21 @@
+# Team Golang
+
+Reusable OpenCode workspace for Go development using cc-skills-golang, EGM review/resolve, bounded delegation, and explicit test evidence.
+
+## Start here
+
+- `README.md`: setup and usage
+- `PROCESS.md`: development and verification cycle
+- `TEAMGOLANG.md`: team roles and assignments
+- `AGENTS.md`: inherited agent instructions
+- `docs/STATUS.md`: verified bundle status
+
+## Reference
+
+- `docs/SKILLS.md`: Go and EGM skill routing
+- `docs/EGM.md`: bounded review and resolution workflow
+- `tools/MCP.md`: Go MCP tools and boundaries
+- `.opencode/skills/web-ui-ux/SKILL.md`: professional website UI/UX workflow
+- `.opencode/skills/desktop-ui/SKILL.md`: Windows and Linux desktop UI workflow
+
+Bundle root: `$TEAM_GOLANG_ROOT`. Temporary artifacts belong in `temp/`. Project source is independent of the bundle.
