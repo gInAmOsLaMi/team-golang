@@ -5,19 +5,20 @@
 - Repository: https://github.com/gInAmOsLaMi/team-golang
 - Author: **Albert L. Delima aka gInAmOs LaMi**
 - License: **BSD-2-Clause**
-- Published commit: `19a7448` on `main`
-- `ACKNOWLEDGMENTS.md` lists 44 upstream projects and their license/attribution boundary.
+- `ACKNOWLEDGMENTS.md` lists 12 local source checkouts and web-only references. Third-party source trees are not published in the team repository.
 
 ## Bundle ready for relocation
 
-Team Golang was created on 2026-12-01 at the path selected by the installer. The top-level `install-team-golang.sh` supports in-place and new-prefix installation. The `team-golang` launcher sets `TEAM_GOLANG_ROOT` to its own directory. No user home directory is embedded in the bundle's own files.
+Team Golang was created on 2026-12-01 at the path selected by the installer. The top-level `install-team-golang.sh` supports in-place and new-prefix installation. The `team-golang` launcher sets `TEAM_GOLANG_ROOT` to its own directory and starts an isolated OpenCode server so environment substitution uses the bundle root. No user home directory is embedded in the bundle's own files.
 
 ## Verified
 
 - Go `1.27.3` and OpenCode `2.4.3` detected.
 - 46 skills found in the verified `samber/cc-skills-golang` catalog; its origin is `https://github.com/samber/cc-skills-golang.git`.
-- `team-golang`, `web-ui-ux`, and `desktop-ui` are present and discovered by the bundle check.
-- Native OpenCode V2 fields and environment-based paths validated.
+- Six bundle skills and their supporting files pass structural validation: `team-golang`, `web-research`, `web-ui-ux`, `desktop-ui`, `google-material-ui`, and `icon-svg-design`.
+- Native OpenCode V2 fields and resolved standalone-launcher paths validated.
+- The AJAX helper passed JavaScript module syntax checking.
+- OpenCode session-skill activation loaded all 52 available skills and returned bodies identical to their local files: 46 Go catalog skills and 6 bundle skills.
 - `go_vet`, `go_race`, and `go_test` exited 0 against a temporary Go module. An intentional failure returned exit 1, and the restored clean rerun exited 0.
 - MCP initialize/tools-list returned `go-dev-mcp` 1.0.0 and 15 tools.
 - EGM source and its installed dependency tree are present.
@@ -27,7 +28,7 @@ Team Golang was created on 2026-12-01 at the path selected by the installer. The
 
 ## Full dependency installation
 
-The installer now installs native dependencies before compiling Go tools. It also reads the complete dependency report without an early pipe close, uses Wails v3's GTK4/WebKitGTK 6.0 stack, and finishes with `wails3 doctor`.
+The installer installs native dependencies before compiling Go tools. It also reads the complete dependency report without an early pipe close, uses Wails v3's GTK4/WebKitGTK 6.0 stack, and finishes with `wails3 doctor`.
 
 The latest run verified:
 
@@ -44,13 +45,15 @@ The latest run verified:
 
 ## Source availability
 
-`repo/MANIFEST.md` records the actual commits for `cc-skills-golang`, `opencode-egm`, Wails, Fyne, Gio, templ, htmx, Tailwind CSS, React, Vite, and TypeScript. Existing checkouts are preserved. Missing sources are cloned with depth 1, and the Go skill catalog is copied rather than linked so relocation works.
+`repo/MANIFEST.md` records the actual commits for `cc-skills-golang`, `opencode-egm`, Wails, Fyne, Gio, templ, htmx, Tailwind CSS, React, Vite, TypeScript, and Material Web. Existing checkouts are preserved. Missing sources are cloned with depth 1, and the Go skill catalog is copied rather than linked so relocation works.
+
+Icon and SVG guidance uses targeted web research. No Material Icons repository checkout is required or restored.
 
 ## Additional capabilities verified
 
-- `web-research` saved a Material Web source and `sources.json` metadata with the source URL and retrieved content.
-- `google-material-ui`, `web-ui-ux`, and `desktop-ui` provide Google Material 3 and general UI guidance with safe AJAX examples.
-- Five bundle skills are discovered: `team-golang`, `web-research`, `google-material-ui`, `web-ui-ux`, and `desktop-ui`.
+- `web-research` saved Material Web, Material Symbols, and SVG 2 sources. `sources.json` uses paths relative to the metadata file so research remains relocatable.
+- `google-material-ui` includes the AJAX helper and guidance. `web-ui-ux` and `desktop-ui` cover Go web and desktop applications.
+- `icon-svg-design` covers accessible icons, SVG authoring, optimization, and SVG security without a large icon checkout.
 
 ## Limits
 

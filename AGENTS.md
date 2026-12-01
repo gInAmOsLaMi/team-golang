@@ -6,7 +6,7 @@
 - Load `team-golang` for work that uses this bundle's development process.
 - Use EGM for one bounded design review and one resolve before implementation. Do not turn a component review into an open-ended review loop.
 - Load `web-ui-ux` for website UI/UX work and `desktop-ui` for Go desktop UI work, including Wails, Fyne, Gio, Windows, GNOME/Wayland, and X11.
-- Load `google-material-ui` for Google Material Design 3 and safe AJAX behavior. Load `web-research` for research tasks and save cited results under `research/`.
+- Load `google-material-ui` for Google Material Design 3 and safe AJAX behavior. Load `icon-svg-design` for icons and SVG assets. Load `web-research` for research tasks and save cited results under `research/`.
 
 ## Scope
 

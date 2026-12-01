@@ -55,7 +55,8 @@ def fetch_url(url, max_chars):
         text = "\n".join(parser.parts)
     else:
         text = raw
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = "\n".join(line.rstrip() for line in text.splitlines()).strip()
     if len(raw) > max_chars:
         text = text[:max_chars] + "\n...[truncated]"
     return text
@@ -126,14 +127,14 @@ def main():
                 f"# {heading}\n\n- Query: {query_line}\n- Source: <{source['url']}>\n- Retrieved: {retrieved}\n\n{content}\n",
                 encoding="utf-8",
             )
-            records.append({**source, "content_file": str(path), "retrieved_at": retrieved})
+            records.append({**source, "content_file": path.name, "retrieved_at": retrieved})
         except Exception as exc:
             path = root / f"{dt.date.today().isoformat()}-{name}-error.md"
             path.write_text(
                 f"# Research fetch failed\n\n- Query: {args.query or '(direct URL)'}\n- Source: <{source['url']}>\n- Retrieved: {retrieved}\n- Error: {exc}\n",
                 encoding="utf-8",
             )
-            records.append({**source, "error_file": str(path), "error": str(exc), "retrieved_at": retrieved})
+            records.append({**source, "error_file": path.name, "error": str(exc), "retrieved_at": retrieved})
 
     metadata_path = root / "sources.json"
     if metadata_path.exists():

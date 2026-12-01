@@ -3,4 +3,4 @@ set -euo pipefail
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 export TEAM_GOLANG_ROOT="$script_dir"
 export PATH="$script_dir/tools/bin:$PATH"
-exec opencode "$@"
+exec opencode --standalone "$@"

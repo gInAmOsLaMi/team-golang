@@ -1,6 +1,6 @@
 # UI source manifest
 
-Generated on 2026-12-01. Existing checkouts are preserved; missing sources are cloned with depth 1.
+Generated on 2026-12-02. Existing checkouts are preserved; missing sources are cloned with depth 1.
 
 | Source | Commit |
 |---|---|
@@ -15,5 +15,6 @@ Generated on 2026-12-01. Existing checkouts are preserved; missing sources are c
 | react | `61aa00df822d0eb76d0362eb8b6fdd3527693efe` |
 | vite | `841132ea38d02036bf436375357779af51a68ce5` |
 | TypeScript | `1e4744d68260a7cb91b62b12edc3f6a2187faaf1` |
+| material-web | `875a8b6b8827de2efdd51fc0c387c90b9954404a` |
 
 These are reference checkouts, not proof that native dependencies or application build tests are installed.

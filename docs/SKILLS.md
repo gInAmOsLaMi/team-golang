@@ -34,7 +34,8 @@ Load `golang-how-to` for every Go coding, review, debugging, or setup task. It s
 | Desktop UI with Wails | `desktop-ui` + `web-ui-ux` | `golang-concurrency`, `golang-security`, `golang-testing` |
 | Desktop UI with Fyne or Gio | `desktop-ui` | `golang-concurrency`, `golang-testing`, `golang-benchmark` for measured rendering issues |
 | Google Material Design 3 and AJAX | `google-material-ui` | `web-ui-ux`, `golang-security`, `golang-testing` |
-| Research and evidence collection | `web-research` | `ponylang-coding-source` for Pony, local package sources for Go |
+| Icons and SVG assets | `icon-svg-design` | `web-ui-ux`, `golang-security`, `golang-testing` |
+| Research and evidence collection | `web-research` | local package sources for Go |
 | Modernization | `golang-modernize` | `golang-lint` |
 
 The catalog also contains skills for data structures, DI libraries, Cobra/Viper, and the samber packages. Use their dedicated skill when the project imports the corresponding library.
@@ -46,4 +47,4 @@ The catalog also contains skills for data structures, DI libraries, Cobra/Viper,
 3. `egm-resolve` classifies each finding and records accepted textual fixes.
 4. `egm-synthesizer` consolidates multiple reviewer reports when the selected flow requires it.
 
-The orchestrator integrates changes. Reviewer agents stay read-only. Use the question tool for EGM gates and write large artifacts to the project.
+TheThe orchestrator integrates changes. Reviewer agents stay read-only. Use the question tool for EGM gates and write large artifacts to the project.

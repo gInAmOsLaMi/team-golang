@@ -17,5 +17,7 @@ Reusable OpenCode workspace for Go development using cc-skills-golang, EGM revie
 - `tools/MCP.md`: Go MCP tools and boundaries
 - `.opencode/skills/web-ui-ux/SKILL.md`: professional website UI/UX workflow
 - `.opencode/skills/desktop-ui/SKILL.md`: Windows and Linux desktop UI workflow
+- `.opencode/skills/google-material-ui/references/ajax.md`: AJAX and progressive-enhancement guidance
+- `.opencode/skills/icon-svg-design/SKILL.md`: accessible icon and SVG workflow
 
 Bundle root: `$TEAM_GOLANG_ROOT`. Temporary artifacts belong in `temp/`. Project source is independent of the bundle.

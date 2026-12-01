@@ -20,7 +20,7 @@ Docker is optional and only used when a project supplies a pinned confirmation e
 ./install-team-golang.sh --prefix /path/to/team-golang
 ```
 
-See `docs/INSTALL.md` for all options. The default installer also installs Go tools into `tools/bin` and native dependencies through the detected package manager (`apt`, `dnf`, `pacman`, `zypper`, or `apk`), with root authorization when required. Use `--skip-system-deps` to leave the host unchanged. Start OpenCode through `./team-golang` so paths resolve relative to the installation.
+See `docs/INSTALL.md` for all options. The default installer also installs Go tools into `tools/bin` and native dependencies through the detected package manager (`apt`, `dnf`, `pacman`, `zypper`, or `apk`), with root authorization when required. Use `--skip-system-deps` to leave the host unchanged. Start OpenCode through `./team-golang` so paths resolve relative to the installation. The launcher uses an isolated OpenCode server so the background service does not discard the bundle-root environment variable.
 
 The check validates JSON and Python syntax, required paths, the Go skill catalog, and the local Go toolchain. It does not claim that a Go project passed tests.
 
@@ -60,14 +60,16 @@ Do not register a second server with the same name. See `tools/MCP.md` for the d
 - `web-research` — save cited research under `research/`
 - `google-material-ui` — Google Material Design 3 and safe AJAX behavior
 
-## UI skills
+## UI and AJAX skills
 
-- `web-ui-ux` covers professional website architecture, design systems, accessibility, security, responsive behavior, and browser verification.
-- `desktop-ui` covers Wails, Fyne, Gio, and GTK tradeoffs, Windows and Linux packaging, GNOME/Wayland, X11, KDE, lifecycle, accessibility, and real-platform testing.
+- [`web-ui-ux`](.opencode/skills/web-ui-ux/SKILL.md) covers professional website architecture, design systems, accessibility, security, responsive behavior, and browser verification.
+- [`desktop-ui`](.opencode/skills/desktop-ui/SKILL.md) covers Wails, Fyne, Gio, and GTK tradeoffs, Windows and Linux packaging, GNOME/Wayland, X11, KDE, lifecycle, accessibility, and real-platform testing.
+- [`google-material-ui`](.opencode/skills/google-material-ui/SKILL.md) covers Material Design 3, with an [AJAX helper](.opencode/skills/google-material-ui/assets/ajax.js) and [AJAX guidance](.opencode/skills/google-material-ui/references/ajax.md).
+- [`icon-svg-design`](.opencode/skills/icon-svg-design/SKILL.md) covers accessible icons, custom SVG assets, Material Symbols, optimization, and SVG security.
 
 These are implementation skills, not claims that a generated UI is automatically accessible or compatible with every desktop. Each project must complete its own evidence matrix.
 
-`make check` runs `tools/ensure-ui-sources.sh`, which clones missing Wails, Fyne, Gio, templ, htmx, Tailwind, React, Vite, and TypeScript sources into `repo/` and links the verified Go skill catalog when available. Existing checkouts are preserved. These sources support inspection and offline reference; they do not install native libraries or prove application build readiness.
+`make check` runs `tools/ensure-ui-sources.sh`, which clones missing Wails, Fyne, Gio, templ, htmx, Tailwind, React, Vite, TypeScript, and Material Web sources into `repo/` and links the verified Go skill catalog when available. Existing checkouts are preserved. These sources support inspection and offline reference; they do not install native libraries or prove application build readiness.
 
 ## Acknowledgments
 

@@ -13,7 +13,7 @@ Use local source checkouts first, then public documentation when they are insuff
 1. State the question and the evidence needed. Do not start with a preferred conclusion.
 2. Check the relevant local repositories, including `ponylang-coding-source` for Pony work.
 3. Run `tools/web_research.py` with `--query` for discovery or `--url` for a known source. Add `--title` when it clarifies the topic.
-4. Read the saved Markdown and `research/sources.json`. These contain the query, retrieval time, source URLs, downloaded text or errors, and content paths.
+4. Read the saved Markdown and `research/sources.json`. These contain the query, retrieval time, source URLs, downloaded text or errors, and content paths relative to `sources.json`.
 5. Cite the source URL for each material claim. Distinguish source facts, inference, and unresolved questions. Record failed downloads instead of replacing them with guesses.
 6. Link the research artifact in the project status or design document. Do not treat search-result snippets as proof when the full source was not read.
 

@@ -44,7 +44,7 @@ Global MCP registration is never done by default.
 ./team-golang
 ```
 
-The launcher sets `TEAM_GOLANG_ROOT` to its own directory. OpenCode uses that variable for skills, EGM, and the Go MCP paths, so the bundle can be moved between users and distributions.
+The launcher sets `TEAM_GOLANG_ROOT` to its own directory. It starts an isolated OpenCode server so environment substitution uses the bundle root instead of the shared server's environment. OpenCode uses that variable for skills, EGM, and the Go MCP paths, so the bundle can be moved between users and distributions.
 
 ## Validate
 

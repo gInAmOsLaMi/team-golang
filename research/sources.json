@@ -8,8 +8,36 @@
         "title": "Material Web Components",
         "url": "https://raw.githubusercontent.com/material-components/material-web/main/README.md",
         "snippet": "Direct source",
-        "content_file": "/media/ginamos/trabaho/team-golang/research/2026-12-02-material-web-components.md",
+        "content_file": "2026-12-02-material-web-components.md",
         "retrieved_at": "2026-12-01T18:14:17.706764+00:00"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "title": "Material Symbols and Material Icons",
+    "retrieved_at": "2026-12-01T19:31:44.998302+00:00",
+    "results": [
+      {
+        "title": "Material Symbols and Material Icons",
+        "url": "https://raw.githubusercontent.com/google/material-design-icons/master/README.md",
+        "snippet": "Direct source",
+        "content_file": "2026-12-02-material-symbols-and-material-icons.md",
+        "retrieved_at": "2026-12-01T19:31:44.998302+00:00"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "title": "SVG 2 Specification",
+    "retrieved_at": "2026-12-01T19:31:45.568039+00:00",
+    "results": [
+      {
+        "title": "SVG 2 Specification",
+        "url": "https://www.w3.org/TR/SVG2/",
+        "snippet": "Direct source",
+        "content_file": "2026-12-02-svg-2-specification.md",
+        "retrieved_at": "2026-12-01T19:31:45.568039+00:00"
       }
     ]
   }

@@ -48,12 +48,33 @@ with open(sys.argv[1], encoding="utf-8") as handle:
 assert config["plugins"][0]["package"] == "{env:TEAM_GOLANG_ROOT}/repo/opencode-egm"
 assert config["mcp"]["servers"]["go-dev"]["type"] == "local"
 assert config["mcp"]["servers"]["go-dev"]["command"][-1] == "{env:TEAM_GOLANG_ROOT}/tools/go_dev_mcp.py"
-assert len(config["skills"]) == 2
+assert config["skills"] == [
+    "{env:TEAM_GOLANG_ROOT}/.opencode/skills",
+    "{env:TEAM_GOLANG_ROOT}/repo/cc-skills-golang/skills",
+]
 assert config["experimental"]["subagent_depth"] == 2
 assert "provider" not in config
 assert "plugin" not in config
 print("opencode.json: valid JSON with native V2 fields")
 PY
+
+"$root/team-golang" debug config | python3 -c '
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+sources = json.load(sys.stdin)
+project = next(item for item in sources if item.get("path") == str(root / "opencode.json"))
+config = project["info"]
+assert config["skills"] == [
+    str(root / ".opencode" / "skills"),
+    str(root / "repo" / "cc-skills-golang" / "skills"),
+]
+assert config["plugins"][0]["package"] == str(root / "repo" / "opencode-egm")
+assert config["mcp"]["servers"]["go-dev"]["command"][-1] == str(root / "tools" / "go_dev_mcp.py")
+print("Standalone launcher: skill, plugin, and MCP paths resolved")
+' "$root"
 
 python3 - "$root/tools/go_dev_mcp.py" <<'PY'
 import ast
@@ -72,16 +93,43 @@ fi
 
 python3 - "$root" <<'PY'
 from pathlib import Path
+import re
 import sys
 
 root = Path(sys.argv[1])
-for name in ("team-golang", "web-ui-ux", "desktop-ui"):
-    text = (root / ".opencode" / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-    assert text.startswith("---\n"), name
-    assert "description:" in text.split("---", 2)[1], name
-count = len(list((root / ".opencode" / "skills").glob("*/SKILL.md")))
-print(f"Bundle skills discovered: {count}")
+skills_root = root / ".opencode" / "skills"
+required = {
+    "team-golang": (),
+    "web-research": (),
+    "web-ui-ux": ("references/stack.md", "references/checklist.md", "assets/tokens.css"),
+    "desktop-ui": ("references/frameworks.md", "references/platforms.md", "references/testing.md"),
+    "google-material-ui": ("references/material-design.md", "references/ajax.md", "assets/ajax.js"),
+    "icon-svg-design": ("references/svg.md",),
+}
+for name, supporting_files in required.items():
+    skill_file = skills_root / name / "SKILL.md"
+    assert skill_file.is_file(), skill_file
+    for relative in supporting_files:
+        assert (skill_file.parent / relative).is_file(), skill_file.parent / relative
+
+skill_files = list(skills_root.glob("*/SKILL.md"))
+for skill_file in skill_files:
+    assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", skill_file.parent.name), skill_file
+    text = skill_file.read_text(encoding="utf-8")
+    assert text.startswith("---\n"), skill_file
+    frontmatter = text.split("---", 2)[1]
+    assert "name:" in frontmatter, skill_file
+    assert "description:" in frontmatter, skill_file
+    for relative in re.findall(r"`((?:references|assets)/[^`]+)`", text):
+        assert (skill_file.parent / relative).is_file(), skill_file.parent / relative
+
+print(f"Bundle skills discovered and validated: {len(skill_files)}")
 PY
+
+if command -v node >/dev/null 2>&1; then
+  node --input-type=module --check < "$root/.opencode/skills/google-material-ui/assets/ajax.js"
+  printf 'AJAX helper: valid JavaScript module syntax\n'
+fi
 
 printf 'Go: '
 go version
