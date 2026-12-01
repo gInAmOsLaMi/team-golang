@@ -1,5 +1,13 @@
 # Team Golang status
 
+## Publication
+
+- Repository: https://github.com/gInAmOsLaMi/team-golang
+- Author: **Albert L. Delima aka gInAmOs LaMi**
+- License: **BSD-2-Clause**
+- Published commit: `19a7448` on `main`
+- `ACKNOWLEDGMENTS.md` lists 44 upstream projects and their license/attribution boundary.
+
 ## Bundle ready for relocation
 
 Team Golang was created on 2026-12-01 at the path selected by the installer. The top-level `install-team-golang.sh` supports in-place and new-prefix installation. The `team-golang` launcher sets `TEAM_GOLANG_ROOT` to its own directory. No user home directory is embedded in the bundle's own files.
